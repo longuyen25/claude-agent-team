@@ -1,0 +1,7 @@
+{
+  "name": "agent-team",
+  "version": "0.1.0",
+  "description": "Four narrow agents, with hooks that stop agents publishing and stop untested work being marked done",
+  "author": { "name": "Long Nguyen" },
+  "license": "MIT"
+}

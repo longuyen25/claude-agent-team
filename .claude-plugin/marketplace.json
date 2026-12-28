@@ -1,0 +1,14 @@
+{
+  "name": "guarded-agents",
+  "description": "A small agent team with coded guardrails",
+  "owner": {
+    "name": "Long Nguyen"
+  },
+  "plugins": [
+    {
+      "name": "agent-team",
+      "source": "./plugins/agent-team",
+      "description": "Four narrow agents, a publishing guard and a done gate"
+    }
+  ]
+}

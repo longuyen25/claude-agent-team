@@ -1,0 +1,44 @@
+{
+  "description": "Agents cannot publish, and untested work cannot be marked done",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell|Monitor)$|^mcp__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/publish_guard.py"],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/done_gate.py"],
+            "timeout": 330
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "^agent-team:lead$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/done_gate.py"],
+            "timeout": 330
+          }
+        ]
+      }
+    ]
+  }
+}

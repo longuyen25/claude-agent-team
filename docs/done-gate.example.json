@@ -1,0 +1,7 @@
+{
+  "test_command": ["python3", "-m", "unittest", "discover", "-s", "tests"],
+  "timeout_seconds": 60,
+  "require": [
+    { "source": "src/*.py", "test": "tests/test_{stem}.py" }
+  ]
+}
