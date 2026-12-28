@@ -99,7 +99,7 @@ gate covers only tasks and the lead stopping as a subagent, so keep tests in CI 
 | The same list after fixes, no longer unseen | 88 of 88 | 40 of 40 |
 | A last probe of new commands, not tuned for | **15 of 20** | 16 of 17 |
 
-The included CI workflow has not run yet.
+The same tests run on every push, in the included GitHub Actions workflow.
 
 ## My role
 
